@@ -19,13 +19,19 @@ interface AppLayoutProps {
 
 export default function AppLayout({ children, navItems, userInitials = "JD" }: AppLayoutProps) {
   const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   return (
     <div className="flex h-screen bg-slate-50 dark:bg-slate-900 overflow-hidden text-slate-900 dark:text-slate-50">
+      {/* Mobile Overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 md:hidden animate-fade-in" onClick={() => setMobileMenuOpen(false)} />
+      )}
+
       {/* Sidebar */}
-      <aside className={`border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col transition-all duration-300 ${sidebarExpanded ? 'w-64' : 'w-20'}`}>
+      <aside className={`fixed inset-y-0 left-0 z-50 md:relative border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col transition-all duration-300 ${sidebarExpanded ? 'w-64' : 'w-20'} ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
         <div className="h-16 flex items-center justify-between px-4 border-b border-slate-200 dark:border-slate-800">
           <Link href="/" className={`flex items-center gap-2 group overflow-hidden ${!sidebarExpanded && 'justify-center w-full'}`}>
             <div className="bg-purple-600 p-1.5 rounded-lg shrink-0">
@@ -34,10 +40,13 @@ export default function AppLayout({ children, navItems, userInitials = "JD" }: A
             {sidebarExpanded && <span className="font-bold text-lg tracking-tight whitespace-nowrap">Yfeey office</span>}
           </Link>
           {sidebarExpanded && (
-            <button onClick={() => setSidebarExpanded(false)} className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+            <button onClick={() => setSidebarExpanded(false)} className="hidden md:block p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
               <X className="w-4 h-4 text-slate-500" />
             </button>
           )}
+          <button onClick={() => setMobileMenuOpen(false)} className="md:hidden p-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded">
+            <X className="w-4 h-4 text-slate-500" />
+          </button>
         </div>
 
         <div className="p-4">
@@ -58,6 +67,7 @@ export default function AppLayout({ children, navItems, userInitials = "JD" }: A
               <Link 
                 key={i} 
                 href={item.href} 
+                onClick={() => setMobileMenuOpen(false)}
                 title={!sidebarExpanded ? item.label : ""}
                 className={`flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${!sidebarExpanded ? 'justify-center' : 'gap-3'} ${item.active ? 'bg-purple-50 text-purple-700 dark:bg-purple-900/20 dark:text-purple-400' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
@@ -93,8 +103,14 @@ export default function AppLayout({ children, navItems, userInitials = "JD" }: A
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
         {/* Top Header */}
-        <header className="h-16 flex items-center justify-between px-8 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <header className="h-16 flex items-center justify-between px-4 md:px-8 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
           <div className="flex items-center gap-4 flex-1">
+            <button 
+              onClick={() => setMobileMenuOpen(true)} 
+              className="md:hidden p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
             
             {/* Interactive Search */}
             <div className="relative w-full max-w-md hidden md:block">
@@ -173,7 +189,7 @@ export default function AppLayout({ children, navItems, userInitials = "JD" }: A
         </header>
 
         {/* Scrollable Page Content */}
-        <main className="flex-1 overflow-y-auto p-8 relative">
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 relative">
           {children}
         </main>
       </div>
