@@ -7,10 +7,10 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const navItems: NavItem[] = [
-    { icon: <LayoutDashboard className="w-5 h-5" />, label: "Platform Overview", href: "/admin", active: true },
-    { icon: <Users className="w-5 h-5" />, label: "User Management", href: "#" },
-    { icon: <Building className="w-5 h-5" />, label: "Departments", href: "#" },
-    { icon: <Puzzle className="w-5 h-5" />, label: "Integrations", href: "#" },
+    { icon: <LayoutDashboard className="w-5 h-5" />, label: "Overview", href: "/admin", active: true },
+    { icon: <Users className="w-5 h-5" />, label: "Users", href: "/admin/users" },
+    { icon: <Building className="w-5 h-5" />, label: "Departments", href: "/admin/departments" },
+    { icon: <Settings className="w-5 h-5" />, label: "System Settings", href: "/admin/settings" },
     { icon: <Database className="w-5 h-5" />, label: "System Logs", href: "#" },
   ];
 

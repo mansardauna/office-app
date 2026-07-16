@@ -1,9 +1,20 @@
+"use client";
+
+import { useState } from "react";
+import { FolderKanban, MoreVertical, Plus, Clock, Users, X } from "lucide-react";
+
 export default function ProjectsPage() {
+  const [modalOpen, setModalOpen] = useState(false);
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-fade-in text-slate-900 dark:text-slate-50">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-        <button className="btn-primary">New Project Request</button>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Active Projects</h1>
+          <p className="text-slate-500 mt-1">Manage and collaborate on your workplace initiatives.</p>
+        </div>
+        <button onClick={() => setModalOpen(true)} className="btn-primary">
+          <Plus className="w-4 h-4 mr-2" /> New Project
+        </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -63,6 +74,43 @@ export default function ProjectsPage() {
           </div>
         </div>
       </div>
+
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm">
+          <div className="card w-full max-w-md animate-fade-in text-slate-900 dark:text-slate-50">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-xl font-bold">Create New Project</h2>
+              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); setModalOpen(false); }}>
+              <div>
+                <label className="block text-sm font-medium mb-1">Project Name</label>
+                <input type="text" className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-transparent focus:ring-2 focus:ring-purple-500" required />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Department</label>
+                <select className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-transparent focus:ring-2 focus:ring-purple-500 text-slate-900 dark:text-slate-50">
+                  <option className="text-slate-900">Marketing</option>
+                  <option className="text-slate-900">Sales</option>
+                  <option className="text-slate-900">Engineering</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Deadline</label>
+                <input type="date" className="w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-transparent focus:ring-2 focus:ring-purple-500 text-slate-500" required />
+              </div>
+              <div className="pt-4 flex justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+                <button type="button" onClick={() => setModalOpen(false)} className="btn-secondary">Cancel</button>
+                <button type="submit" className="btn-primary flex items-center">
+                  Create Project
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
