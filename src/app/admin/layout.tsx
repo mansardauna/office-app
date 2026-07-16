@@ -1,5 +1,5 @@
 import AppLayout, { NavItem } from "@/components/AppLayout";
-import { LayoutDashboard, Users, Building, Puzzle, Database } from "lucide-react";
+import { LayoutDashboard, Users, Building, Puzzle, Database, Settings } from "lucide-react";
 
 export default function AdminLayout({
   children,
